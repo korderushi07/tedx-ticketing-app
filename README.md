@@ -708,8 +708,6 @@ A change is complete only when all applicable conditions are satisfied:
 
 ## 16. Future Improvements
 
-Potential future work---only when explicitly requested or approved:
-
 -   PostgreSQL migration for production or multi-instance deployment.
 -   Admin dashboard using the same FastAPI backend.
 -   Audit reporting and operational metrics.
@@ -718,24 +716,8 @@ Potential future work---only when explicitly requested or approved:
 -   CI checks for Flutter analysis/tests and backend tests.
 -   Production deployment, backups, monitoring, and recovery procedures.
 
-Do not implement future features preemptively during an unrelated bug
-fix.
-
 ------------------------------------------------------------------------
 
-## 17. Project Change Log
-
-Keep this section concise. Add an entry when a meaningful architectural
-or workflow decision changes.
-
-  -----------------------------------------------------------------------
-  Date                    Change                  Notes
-  ----------------------- ----------------------- -----------------------
-  YYYY-MM-DD              Initial architecture    Replace with the actual
-                          guide                   project decision/date
-                                                  when committed
-
-  -----------------------------------------------------------------------
 
 ------------------------------------------------------------------------
 
