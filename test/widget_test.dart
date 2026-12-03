@@ -247,6 +247,8 @@ void main() {
       expect(find.text('Counter operational'), findsOneWidget);
       expect(find.text('TICKET VERIFICATION'), findsOneWidget);
       expect(find.text('SWITCH'), findsOneWidget);
+      expect(tester.getTopLeft(find.text('Last scans')).dx, 24.0);
+      expect(tester.getTopRight(find.text('→').last).dx, closeTo(336, 1));
       expect(tester.takeException(), isNull);
     },
   );
