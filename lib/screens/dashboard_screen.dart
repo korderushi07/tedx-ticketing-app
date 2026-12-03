@@ -101,6 +101,76 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     });
 
     final scansToDisplay = widget.recentScans.take(3).toList();
+    final operationalStatus = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Icon(
+          Icons.fiber_manual_record,
+          size: 7,
+          color: Color(0xFF10B981),
+        ),
+        const SizedBox(width: 6),
+        Text(
+          'Counter operational',
+          style: AppFonts.body(
+            color: const Color(0xFF10B981),
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ],
+    );
+    final benefitLabel = Text(
+      widget.counter.benefit.toUpperCase(),
+      style: AppFonts.mono(
+        color: const Color(0xFF71717A),
+        fontSize: 11,
+        fontWeight: FontWeight.w700,
+        letterSpacing: 1.2,
+      ),
+    );
+    final switchCounterButton = widget.onSwitchCounter == null
+        ? null
+        : GestureDetector(
+            onTap: widget.onSwitchCounter,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+              decoration: BoxDecoration(
+                color: const Color(0xFF27272A),
+                borderRadius: BorderRadius.circular(4),
+                border: Border.all(color: const Color(0xFF3F3F46)),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    Icons.swap_horiz_rounded,
+                    size: 13,
+                    color: Colors.white70,
+                  ),
+                  const SizedBox(width: 4),
+                  Text(
+                    'SWITCH',
+                    style: AppFonts.mono(
+                      color: Colors.white,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+    final counterActions = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        benefitLabel,
+        if (switchCounterButton != null) ...[
+          const SizedBox(width: 10),
+          switchCounterButton,
+        ],
+      ],
+    );
 
     return Scaffold(
       backgroundColor: TEDxColors.bgDark,
@@ -196,79 +266,46 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                 const SizedBox(height: 16),
 
                 // Operational status bar with Counter Switch button
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Row(
-                      children: [
-                        const Icon(
-                          Icons.fiber_manual_record,
-                          size: 7,
-                          color: Color(0xFF10B981),
-                        ),
-                        const SizedBox(width: 6),
-                        Text(
-                          'Counter operational',
-                          style: AppFonts.body(
-                            color: const Color(0xFF10B981),
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        Text(
-                          widget.counter.benefit.toUpperCase(),
-                          style: AppFonts.mono(
-                            color: const Color(0xFF71717A),
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 1.2,
-                          ),
-                        ),
-                        if (widget.onSwitchCounter != null) ...[
-                          const SizedBox(width: 10),
-                          GestureDetector(
-                            onTap: widget.onSwitchCounter,
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
-                                vertical: 3,
-                              ),
-                              decoration: BoxDecoration(
-                                color: const Color(0xFF27272A),
-                                borderRadius: BorderRadius.circular(4),
-                                border: Border.all(
-                                  color: const Color(0xFF3F3F46),
-                                ),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  const Icon(
-                                    Icons.swap_horiz_rounded,
-                                    size: 13,
-                                    color: Colors.white70,
-                                  ),
-                                  const SizedBox(width: 4),
-                                  Text(
-                                    'SWITCH',
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    if (constraints.maxWidth < 380) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          operationalStatus,
+                          const SizedBox(height: 8),
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    widget.counter.benefit.toUpperCase(),
+                                    textAlign: TextAlign.right,
                                     style: AppFonts.mono(
-                                      color: Colors.white,
-                                      fontSize: 10,
-                                      fontWeight: FontWeight.w800,
+                                      color: const Color(0xFF71717A),
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w700,
+                                      letterSpacing: 1.2,
                                     ),
                                   ),
+                                ),
+                                if (switchCounterButton != null) ...[
+                                  const SizedBox(width: 10),
+                                  switchCounterButton,
                                 ],
-                              ),
+                              ],
                             ),
                           ),
                         ],
-                      ],
-                    ),
-                  ],
+                      );
+                    }
+
+                    return Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [operationalStatus, counterActions],
+                    );
+                  },
                 ),
                 const SizedBox(height: 24),
 
@@ -426,8 +463,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                 const SizedBox(height: 28),
 
                 // Section Header: Last scans
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  runSpacing: 8,
                   children: [
                     Text(
                       'Last scans',
@@ -440,6 +478,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                     GestureDetector(
                       onTap: widget.onViewHistoryClick,
                       child: Row(
+                        mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
                             'View history ',

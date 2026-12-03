@@ -828,7 +828,7 @@ void main() {
     );
 
     testWidgets(
-      'RedemptionHistoryScreen displays empty state when no redemptions exist',
+      'RedemptionHistoryScreen displays empty state when no scan records exist',
       (WidgetTester tester) async {
         final container = ProviderContainer(
           overrides: [
@@ -852,10 +852,10 @@ void main() {
 
         await tester.pumpAndSettle();
 
-        expect(find.text('No Redemptions Found'), findsOneWidget);
+        expect(find.text('No Scan Records Found'), findsOneWidget);
         expect(
           find.text(
-            'Redemption transactions recorded at this counter will appear here.',
+            'Rejected scans and successful redemptions at this counter will appear here.',
           ),
           findsOneWidget,
         );
@@ -903,5 +903,47 @@ void main() {
         expect(find.text('Rahul Sharma'), findsOneWidget);
       },
     );
+
+    testWidgets('RedemptionHistoryScreen displays rejected scan records', (
+      WidgetTester tester,
+    ) async {
+      const rejectedScan = ScanModel(
+        id: 'history-1-INVALID_QR',
+        time: '10:00 AM',
+        name: 'Unknown attendee',
+        ticketId: 'UNKNOWN-QR',
+        pass: 'UNKNOWN',
+        benefit: 'Lunch',
+        counter: 'Food Counter 01',
+        outcome: Outcome.invalid,
+      );
+
+      final container = ProviderContainer(
+        overrides: [
+          redemptionHistoryProvider.overrideWith((ref) {
+            return TestRedemptionHistoryNotifier(
+              const AsyncValue.data([rejectedScan]),
+            );
+          }),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp(
+            home: RedemptionHistoryScreen(
+              counter: CounterInfo.food,
+              onSelectScan: (_) {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Unknown attendee'), findsOneWidget);
+      expect(find.text('Invalid QR'), findsOneWidget);
+    });
   });
 }

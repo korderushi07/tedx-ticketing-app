@@ -71,6 +71,17 @@ class RedemptionHistoryNotifier
       final rawLogs = await ApiService().getMyHistory();
       final parsed = rawLogs.map((item) {
         final m = item as Map<String, dynamic>;
+        final rawOutcome = m['outcome']?.toString().toUpperCase();
+        final outcome = switch (rawOutcome) {
+          'APPROVED' || 'SUCCESS' => Outcome.approved,
+          'ALREADY_CLAIMED' => Outcome.redeemed,
+          'NOT_ELIGIBLE' || 'COUNTER_UNAUTHORIZED' => Outcome.notEligible,
+          'INVALID_QR' => Outcome.invalid,
+          'VALID' => Outcome.ready,
+          'ERROR' => Outcome.network,
+          null => m['status'] == 'SUCCESS' ? Outcome.approved : Outcome.network,
+          _ => Outcome.network,
+        };
         final attName = m['attendee_name']?.toString() ?? 'Attendee';
         final ticketId = (m['ticket_id'] ?? '').toString().trim();
         final addonName = m['addon_name']?.toString() ?? 'Addon';
@@ -78,18 +89,19 @@ class RedemptionHistoryNotifier
         final formattedTime = _formatServerTime(m['redeemed_at']);
 
         return ScanModel(
-          id: 'history-${m['id']}',
+          id: 'history-${m['id']}-${rawOutcome ?? 'APPROVED'}',
           time: formattedTime,
           name: attName,
           ticketId: ticketId.isNotEmpty ? ticketId : 'Ticket unavailable',
-          pass: 'VERIFIED',
+          pass: outcome == Outcome.invalid ? 'UNKNOWN' : 'VERIFIED',
           benefit: addonName,
           counter: counterName,
-          outcome: Outcome.approved,
+          outcome: outcome,
           volunteerName: m['volunteer_name']?.toString() ?? 'Volunteer',
           attendeeId: m['attendee_id'] as int?,
           addonId: m['addon_id'] as int?,
           counterId: m['counter_id'] as int?,
+          statusMessage: m['details']?.toString(),
         );
       }).toList();
 

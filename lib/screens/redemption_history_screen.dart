@@ -122,7 +122,7 @@ class _RedemptionHistoryScreenState
                       label: 'PERSISTED ACTIVITY',
                       title: 'Redemption history',
                       support:
-                          '${widget.counter.name} · ${filtered.length} verified records',
+                          '${widget.counter.name} · ${filtered.length} scan records',
                     ),
                     const SizedBox(height: 16),
 
@@ -160,7 +160,7 @@ class _RedemptionHistoryScreenState
                             ),
                             const SizedBox(height: 12),
                             Text(
-                              'No Redemptions Found',
+                              'No Scan Records Found',
                               style: AppFonts.heading(
                                 color: Colors.white,
                                 fontSize: 16,
@@ -169,7 +169,7 @@ class _RedemptionHistoryScreenState
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              'Redemption transactions recorded at this counter will appear here.',
+                              'Rejected scans and successful redemptions at this counter will appear here.',
                               textAlign: TextAlign.center,
                               style: AppFonts.body(
                                 color: TEDxColors.textSecondary,

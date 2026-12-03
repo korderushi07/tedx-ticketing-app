@@ -247,12 +247,14 @@ class _CounterAssignmentScreenState extends State<CounterAssignmentScreen> {
                                     ),
                                   ),
                                   const SizedBox(width: 8),
-                                  Text(
-                                    counter.name,
-                                    style: AppFonts.heading(
-                                      color: Colors.white,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w700,
+                                  Expanded(
+                                    child: Text(
+                                      counter.name,
+                                      style: AppFonts.heading(
+                                        color: Colors.white,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w700,
+                                      ),
                                     ),
                                   ),
                                 ],
@@ -335,39 +337,41 @@ class _CounterAssignmentScreenState extends State<CounterAssignmentScreen> {
                       ),
                     ),
                     const SizedBox(width: 14),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          widget.volunteerName,
-                          style: AppFonts.heading(
-                            color: Colors.white,
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            widget.volunteerName,
+                            style: AppFonts.heading(
+                              color: Colors.white,
+                              fontSize: 15,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 2),
-                        RichText(
-                          text: TextSpan(
-                            children: [
-                              TextSpan(
-                                text: widget.volunteerCode,
-                                style: AppFonts.mono(
-                                  color: TEDxColors.textSecondary,
-                                  fontSize: 12,
+                          const SizedBox(height: 2),
+                          RichText(
+                            text: TextSpan(
+                              children: [
+                                TextSpan(
+                                  text: widget.volunteerCode,
+                                  style: AppFonts.mono(
+                                    color: TEDxColors.textSecondary,
+                                    fontSize: 12,
+                                  ),
                                 ),
-                              ),
-                              TextSpan(
-                                text: ' · Operating volunteer',
-                                style: AppFonts.body(
-                                  color: TEDxColors.textSecondary,
-                                  fontSize: 12,
+                                TextSpan(
+                                  text: ' · Operating volunteer',
+                                  style: AppFonts.body(
+                                    color: TEDxColors.textSecondary,
+                                    fontSize: 12,
+                                  ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ],
                 ),
@@ -444,6 +448,7 @@ class _CounterAssignmentScreenState extends State<CounterAssignmentScreen> {
 
   Widget _permissionRow(String text) {
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           '✓',
@@ -454,12 +459,14 @@ class _CounterAssignmentScreenState extends State<CounterAssignmentScreen> {
           ),
         ),
         const SizedBox(width: 10),
-        Text(
-          text,
-          style: AppFonts.body(
-            color: TEDxColors.textPrimary,
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
+        Expanded(
+          child: Text(
+            text,
+            style: AppFonts.body(
+              color: TEDxColors.textPrimary,
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
       ],

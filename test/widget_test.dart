@@ -106,6 +106,43 @@ void main() {
   );
 
   testWidgets(
+    'CounterAssignmentScreen wraps permission text on a narrow screen',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(360, 800);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() => tester.view.resetPhysicalSize());
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: CounterAssignmentScreen(
+            counter: CounterInfo.registration,
+            volunteerName: 'Rahul Sharma',
+            volunteerCode: 'VOL-014',
+            counterLoader: () async => [
+              const CounterInfo(
+                key: CounterKey.registration,
+                name: 'Registration Counter',
+                benefit: 'Ticket Verification',
+                code: 'C01',
+                total: 0,
+                id: 1,
+              ),
+            ],
+            onStartScanning: () {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('Audit scan events for Registration Counter'),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
     'CounterAssignmentScreen does not use local counters when loading fails',
     (WidgetTester tester) async {
       var started = false;
@@ -178,6 +215,39 @@ void main() {
       await tester.tap(find.text('SWITCH'));
       await tester.pumpAndSettle();
       expect(switched, isTrue);
+    },
+  );
+
+  testWidgets(
+    'DashboardScreen status row fits a narrow Registration counter screen',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(360, 800);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() => tester.view.resetPhysicalSize());
+
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            home: DashboardScreen(
+              counter: CounterInfo.registration,
+              volunteerName: 'Rahul Sharma',
+              addedCount: 0,
+              recentScans: const [],
+              onScanClick: () {},
+              onViewHistoryClick: () {},
+              onSelectScan: (_) {},
+              onLogout: () {},
+              onSwitchCounter: () {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Counter operational'), findsOneWidget);
+      expect(find.text('TICKET VERIFICATION'), findsOneWidget);
+      expect(find.text('SWITCH'), findsOneWidget);
+      expect(tester.takeException(), isNull);
     },
   );
 }
